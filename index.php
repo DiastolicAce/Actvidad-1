@@ -1,16 +1,13 @@
 <?php
 session_start();
 
-// Datos de ejemplo
 $usuarioEjemplo = 'usuario123';
 $passwordEjemplo = 'password123';
 
-// Manejo de la autenticación
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $usuario = $_POST['usuario'];
     $password = $_POST['password'];
 
-    // Verificar las credenciales
     if ($usuario === $usuarioEjemplo && $password === $passwordEjemplo) {
         $_SESSION['usuario'] = $usuario;
         header('Location: dashboard.php');
@@ -26,19 +23,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login de Usuario</title>
+    <title>Login - FoodApp</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body class="login-page"> 
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-md-4">
+            <div class="col-md-5">
                 <div class="card login-card">
-                    <div class="card-header text-center bg-transparent border-0 pt-4">
-                        <h3>Iniciar Sesión</h3>
-                    </div>
-                    <div class="card-body">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-utensils fa-3x text-primary"></i>
+                            <h3 class="mt-3">Bienvenido a FoodApp</h3>
+                        </div>
                         <?php if (isset($error)): ?>
                             <div class="alert alert-danger" role="alert">
                                 <?= $error ?>
@@ -53,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 <label for="password" class="form-label">Contraseña</label>
                                 <input type="password" class="form-control" id="password" name="password" required>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                            <button type="submit" class="btn btn-primary w-100 mt-3">Iniciar Sesión</button>
                         </form>
                     </div>
                 </div>
